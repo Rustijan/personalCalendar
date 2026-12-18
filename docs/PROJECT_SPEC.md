@@ -3,7 +3,7 @@
 Status: draft for approval. No application code exists yet.
 Facts about external services and versions were checked on 2026-12-18.
 
-**Sources.** "Assignment" means `01_ЛИЧНЫЙ_КАЛЕНДАРЬ.md.pdf`. "General rules" means `СНАЧАЛА_ПРОЧИТАЙТЕ.md.pdf`. Both are mandatory. Anything labelled **Decision** is our choice, not something the assignment demands.
+**Sources.** "Assignment" means `docs/assignment/01_ЛИЧНЫЙ_КАЛЕНДАРЬ.md.pdf`. "General rules" means `docs/assignment/СНАЧАЛА_ПРОЧИТАЙТЕ.md.pdf`. Both are mandatory. Anything labelled **Decision** is our choice, not something the assignment demands.
 
 ## 1. Goal
 
@@ -145,20 +145,56 @@ Spring Boot: controller -> service -> repository
 
 ### Folder structure
 
-Packages are grouped by feature, so everything about habits is in one place.
+Packages are grouped by feature, so everything about habits is in one place. A feature folder holds its controller, service, repository, entities and request/response classes.
+
+Base Java package: `io.github.rustijan.personalcalendar`. It is built from your GitHub account, because you own no domain name.
 
 ```text
-backend/src/main/java/.../
-  account/  profile/  habit/  daily/  entertainment/  news/  personalization/  common/
-backend/src/main/resources/
-  db/migration/   content/   application.yml
-frontend/src/
-  features/{auth,profile,calendar,habits,daily,entertainment,news}/
-  shared/{api,ui}/
-docs/
-  PROJECT_SPEC.md   screenshots/   ai-history/
-docker-compose.yml   .env.example   README.md
+personalCalendar/
+├── backend/                         Spring Boot application
+│   └── src/
+│       ├── main/java/io/github/rustijan/personalcalendar/
+│       │   ├── account/             registration, login, logout, sessions
+│       │   ├── profile/             profile, interests, age, zodiac
+│       │   ├── habit/               habits and daily marks
+│       │   ├── daily/               daily message and horoscope
+│       │   ├── entertainment/       Tarot and dice
+│       │   ├── news/                RSS loading, articles, source status
+│       │   ├── personalization/     scoring, feedback, topic weights, reset
+│       │   ├── system/              status check: backend and database (phase 1)
+│       │   └── common/
+│       │       ├── config/          security, CORS, time
+│       │       └── error/           error responses (ProblemDetail)
+│       ├── main/resources/
+│       │   ├── db/migration/        Flyway SQL migrations (V1__…, V2__…)
+│       │   └── content/             Russian texts: messages, horoscopes, Tarot meanings
+│       ├── test/java/…              tests, same packages as the code
+│       └── test/resources/rss/      saved RSS samples for tests
+├── frontend/                        React + TypeScript + Vite
+│   ├── public/tarot/                Tarot card images
+│   └── src/
+│       ├── app/                     entry point, routes, page layout
+│       ├── features/                auth, profile, calendar, habits, daily,
+│       │                            entertainment, news, personalization,
+│       │                            system (status tile, phase 1)
+│       └── shared/
+│           ├── api/                 HTTP client, CSRF handling
+│           ├── ui/                  shared components: tile, button, states
+│           └── lib/                 dates, Russian plurals
+├── docs/
+│   ├── PROJECT_SPEC.md              this file
+│   ├── PHASE_1.md                   what phase 1 built, and why
+│   ├── assignment/                  the two assignment PDFs
+│   ├── screenshots/
+│   └── ai-history/                  exported AI conversations, in order
+├── docker-compose.yml               database, backend and frontend
+├── .env.example                     settings you may change
+├── .gitattributes                   line endings
+├── .gitignore
+└── README.md                        written in Russian, phase 7
 ```
+
+Empty folders contain a `.gitkeep` file so Git keeps them. Delete it once the folder has real files.
 
 ## 7. Database
 
@@ -166,7 +202,7 @@ docker-compose.yml   .env.example   README.md
 |---|---|---|
 | `user_account` | id PK, email, password_hash, created_at | Email unique, ignoring letter case |
 | `profile` | id PK, user_id FK, name, birth_date, time_zone, created_at | user_id unique: one profile per account |
-| `topic` | code PK, name | Filled by a migration |
+| `topic` | code PK, name, position | Filled by migration V1; position sets the display order |
 | `profile_interest` | profile_id FK, topic_code FK | PK (profile_id, topic_code) |
 | `habit` | id PK, profile_id FK, title, start_date, archived_on, created_at | Title 1–100 characters |
 | `habit_completion` | habit_id FK, date, completed_at | PK (habit_id, date) |

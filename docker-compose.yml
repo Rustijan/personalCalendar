@@ -1,0 +1,53 @@
+# Starts the whole application:  docker compose up --build
+# Then open http://localhost:3000
+#
+# For development, start only the database:  docker compose up -d db
+# and run the backend and frontend from the command line (see README).
+#
+# Values come from .env when it exists; the defaults after ":-" are only for
+# a local machine. Copy .env.example to .env to change them.
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-personal_calendar}
+      POSTGRES_USER: ${DB_USER:-personal_calendar}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-personal_calendar}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 keeps its data under /var/lib/postgresql (not .../data).
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-personal_calendar}
+      DB_USER: ${DB_USER:-personal_calendar}
+      DB_PASSWORD: ${DB_PASSWORD:-personal_calendar}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${APP_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db-data:
