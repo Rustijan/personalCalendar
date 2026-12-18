@@ -28,6 +28,16 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      # A logged-in user stays logged in for 7 days without activity.
+      timeout: 7d
+      cookie:
+        name: SESSION_ID
+        http-only: true
+        same-site: lax
+        # Set COOKIE_SECURE=true when the site is served over HTTPS.
+        secure: ${COOKIE_SECURE:false}
 
 management:
   endpoints:

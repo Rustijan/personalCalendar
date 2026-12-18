@@ -162,6 +162,7 @@ personalCalendar/
 │       │   ├── news/                RSS loading, articles, source status
 │       │   ├── personalization/     scoring, feedback, topic weights, reset
 │       │   ├── system/              status check: backend and database (phase 1)
+│       │   ├── topic/               news topics, shared by interests and news
 │       │   └── common/
 │       │       ├── config/          security, CORS, time
 │       │       └── error/           error responses (ProblemDetail)
@@ -184,6 +185,7 @@ personalCalendar/
 ├── docs/
 │   ├── PROJECT_SPEC.md              this file
 │   ├── PHASE_1.md                   what phase 1 built, and why
+│   ├── PHASE_2.md                   accounts and profile
 │   ├── assignment/                  the two assignment PDFs
 │   ├── screenshots/
 │   └── ai-history/                  exported AI conversations, in order
@@ -225,7 +227,7 @@ Empty folders contain a `.gitkeep` file so Git keeps them. Delete it once the fo
 **Accounts**
 - Registration needs a valid, unused email and a password of at least 8 characters (at most 72 bytes, the bcrypt limit).
 - Passwords are stored only as bcrypt hashes and never written to logs.
-- Registration logs the user in and opens profile setup.
+- After registration the frontend logs the user in through the normal login, then opens profile setup. There is only one login path to secure and test.
 - A failed login always says "Wrong email or password", without revealing which one was wrong.
 - The session id changes at login. Logout destroys the session, and the frontend clears its cached data.
 - Only registration, login and the CSRF token are available without login.
@@ -369,7 +371,7 @@ score = interest + learned topic weight + freshness + article feedback + age rul
 |---|---|---|
 | GET | `/api/auth/csrf` | Get the CSRF token |
 | POST | `/api/auth/register` | Create an account and log in |
-| POST | `/api/auth/login` | Log in |
+| POST | `/api/auth/login` | Log in (form-encoded `email`, `password`; handled by Spring Security) |
 | POST | `/api/auth/logout` | Log out |
 | GET | `/api/auth/me` | Current user; 401 if not logged in |
 | GET, PUT | `/api/profile` | Read, create or update the profile, including interests |

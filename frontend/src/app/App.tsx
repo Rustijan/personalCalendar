@@ -1,33 +1,46 @@
-import { SystemStatusTile } from '../features/system/SystemStatusTile';
-import { Tile } from '../shared/ui/Tile';
+import type { ReactNode } from 'react';
+import { AuthPage } from '../features/auth/AuthPage';
+import { useMe } from '../features/auth/authApi';
+import { ProfileSetupPage } from '../features/profile/ProfileSetupPage';
+import { useProfile } from '../features/profile/profileApi';
+import { ErrorState, LoadingState } from '../shared/ui/states';
+import { Dashboard } from './Dashboard';
 
-/** Tiles that later phases will replace with real features. */
-const upcoming = [
-  { title: 'Профиль', phase: 2 },
-  { title: 'Календарь и привычки', phase: 3 },
-  { title: 'Новости', phase: 4 },
-  { title: 'Установка и гороскоп', phase: 6 },
-  { title: 'Таро и кубик', phase: 6 },
-];
-
+/**
+ * Chooses the screen from the server's answers, not from anything stored in
+ * the browser, so a reload always shows the right one:
+ * not logged in → login; no profile yet → setup; otherwise the dashboard.
+ */
 export function App() {
-  return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
-          <h1 className="text-2xl font-bold">Личный календарь</h1>
-          <p className="text-sm text-slate-500">Привычки, новости и развлечения на одной странице</p>
-        </div>
-      </header>
+  const me = useMe();
 
-      <main className="mx-auto grid max-w-6xl gap-4 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
-        <SystemStatusTile />
-        {upcoming.map(({ title, phase }) => (
-          <Tile key={title} title={title} badge={`Этап ${phase}`} className="border-dashed bg-slate-50 shadow-none">
-            <p className="text-sm text-slate-500">Этот блок появится на этапе {phase}.</p>
-          </Tile>
-        ))}
-      </main>
-    </div>
-  );
+  if (me.isPending) {
+    return <FullPage><LoadingState /></FullPage>;
+  }
+  if (me.error) {
+    return <FullPage><ErrorState message={me.error.message} onRetry={() => void me.refetch()} /></FullPage>;
+  }
+  if (!me.data) {
+    return <AuthPage />;
+  }
+  return <LoggedIn email={me.data.email} />;
+}
+
+function LoggedIn({ email }: { email: string }) {
+  const profile = useProfile();
+
+  if (profile.isPending) {
+    return <FullPage><LoadingState text="Загружаем профиль…" /></FullPage>;
+  }
+  if (profile.error) {
+    return <FullPage><ErrorState message={profile.error.message} onRetry={() => void profile.refetch()} /></FullPage>;
+  }
+  if (!profile.data) {
+    return <ProfileSetupPage email={email} />;
+  }
+  return <Dashboard email={email} profile={profile.data} />;
+}
+
+function FullPage({ children }: { children: ReactNode }) {
+  return <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">{children}</div>;
 }
