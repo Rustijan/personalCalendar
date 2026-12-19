@@ -33,9 +33,19 @@ public class ProfileService {
 
     @Transactional(readOnly = true)
     public ProfileResponse get(long accountId) {
-        Profile profile = profiles.findByAccountId(accountId)
+        return toResponse(require(accountId));
+    }
+
+    /** The profile of the logged-in account, for other features such as habits. 404 if not filled in. */
+    @Transactional(readOnly = true)
+    public Profile require(long accountId) {
+        return profiles.findByAccountId(accountId)
                 .orElseThrow(() -> ApiException.notFound(NO_PROFILE));
-        return toResponse(profile);
+    }
+
+    /** Today's date where the user lives, not where the server runs. */
+    public LocalDate today(Profile profile) {
+        return LocalDate.now(clock.withZone(ZoneId.of(profile.getTimeZone())));
     }
 
     /** Creates the profile on first save, updates it afterwards (PUT semantics). */
@@ -74,7 +84,7 @@ public class ProfileService {
     }
 
     private ProfileResponse toResponse(Profile profile) {
-        LocalDate today = LocalDate.now(clock.withZone(ZoneId.of(profile.getTimeZone())));
+        LocalDate today = today(profile);
         List<String> interestCodes = profile.getInterests().stream()
                 .sorted(Comparator.comparingInt(Topic::getPosition))
                 .map(Topic::getCode)

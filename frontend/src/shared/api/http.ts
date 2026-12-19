@@ -37,7 +37,7 @@ export function getJson<T>(path: string): Promise<T> {
   return request<T>('GET', path);
 }
 
-export function sendJson<T>(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
+export function sendJson<T>(method: 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
   return request<T>(method, path, {
     body: body === undefined ? undefined : JSON.stringify(body),
     contentType: 'application/json',

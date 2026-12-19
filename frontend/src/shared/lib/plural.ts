@@ -20,3 +20,6 @@ export function plural(count: number, forms: PluralForms): string {
 }
 
 export const YEARS: PluralForms = { one: 'год', few: 'года', many: 'лет' };
+
+/** After «из»: из 1 дня, из 2 дней, из 5 дней, из 21 дня. */
+export const DAYS_GENITIVE: PluralForms = { one: 'дня', few: 'дней', many: 'дней' };

@@ -15,7 +15,7 @@ class SystemStatusIntegrationTest extends ApiTestSupport {
                 .bodyJson()
                 .satisfies(json -> {
                     assertThat(json).extractingPath("$.database").asString().startsWith("PostgreSQL 18");
-                    assertThat(json).extractingPath("$.schemaVersion").isEqualTo("2");
+                    assertThat(json).extractingPath("$.schemaVersion").isEqualTo("3");
                     assertThat(json).extractingPath("$.topicCount").isEqualTo(10);
                 });
     }

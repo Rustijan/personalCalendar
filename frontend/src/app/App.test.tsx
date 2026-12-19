@@ -1,7 +1,20 @@
 import { fireEvent, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { annaProfile, jsonResponse, mockBackend, renderWithClient, topics } from '../test/utils';
 import { App } from './App';
+
+// The dashboard asks for today's habits, so "today" must be known: 15 June 2026.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-06-15T09:00:00Z') });
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const noHabits = {
+  'GET /api/habits?date=2026-06-15': jsonResponse([]),
+  'GET /api/habits/history?from=2026-06-01&to=2026-06-30': jsonResponse({ days: [], habits: [] }),
+};
 
 const statusOk = jsonResponse({ database: 'PostgreSQL 18.7', schemaVersion: '2', topicCount: 10, serverTime: '2026-06-15T09:00:00Z' });
 
@@ -21,6 +34,7 @@ describe('App chooses the screen from the server', () => {
       'GET /api/profile': jsonResponse(annaProfile),
       'GET /api/topics': jsonResponse(topics),
       'GET /api/system/status': statusOk,
+      ...noHabits,
     });
     renderWithClient(<App />);
 
@@ -37,6 +51,7 @@ describe('App chooses the screen from the server', () => {
       'GET /api/profile': jsonResponse(annaProfile),
       'GET /api/topics': jsonResponse(topics),
       'GET /api/system/status': statusOk,
+      ...noHabits,
       'POST /api/auth/logout': new Response(null, { status: 204 }),
     });
     renderWithClient(<App />);
@@ -63,6 +78,7 @@ describe('App chooses the screen from the server', () => {
       'GET /api/profile': jsonResponse(annaProfile),
       'GET /api/topics': jsonResponse(topics),
       'GET /api/system/status': statusOk,
+      ...noHabits,
     });
     renderWithClient(<App />);
 

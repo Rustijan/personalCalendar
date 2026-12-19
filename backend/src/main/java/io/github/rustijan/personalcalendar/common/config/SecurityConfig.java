@@ -46,8 +46,17 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/csrf").permitAll()
-                        .requestMatchers("/api/system/status", "/actuator/health").permitAll()
+                        .requestMatchers(
+                                "/api/auth/register",
+                                "/api/auth/login",
+                                "/api/auth/csrf"
+                        ).permitAll()
+                        
+                        .requestMatchers(
+                                "/api/system/status",
+                                "/actuator/health"
+                        ).permitAll()
+                        
                         .anyRequest().authenticated())
                 // Token in a cookie the frontend can read, as recommended for single-page apps.
                 .csrf(csrf -> csrf.spa())

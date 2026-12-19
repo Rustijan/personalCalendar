@@ -14,6 +14,21 @@ export function todayIso(now: Date = new Date()): string {
   return toIso(now);
 }
 
+/**
+ * Today in the time zone saved in the profile. The backend uses the same zone,
+ * so both agree on which day is "today" even when the user travels.
+ */
+export function todayInZone(timeZone: string, now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
 export function toIso(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');

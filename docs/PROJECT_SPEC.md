@@ -186,6 +186,7 @@ personalCalendar/
 │   ├── PROJECT_SPEC.md              this file
 │   ├── PHASE_1.md                   what phase 1 built, and why
 │   ├── PHASE_2.md                   accounts and profile
+│   ├── PHASE_3.md                   calendar and habits
 │   ├── assignment/                  the two assignment PDFs
 │   ├── screenshots/
 │   └── ai-history/                  exported AI conversations, in order
