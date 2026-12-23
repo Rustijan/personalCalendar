@@ -58,3 +58,12 @@ export function formatDayMonth(monthDay: string): string {
 export function browserTimeZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 }
+
+/** A moment in the user's time zone: "24 декабря, 14:05", with the year if it is not this year. */
+export function formatDateTime(instant: string, timeZone: string, now: Date = new Date()): string {
+  const moment = new Date(instant);
+  const day = todayInZone(timeZone, moment);
+  const sameYear = day.slice(0, 4) === todayInZone(timeZone, now).slice(0, 4);
+  const time = new Intl.DateTimeFormat('ru-RU', { timeZone, hour: '2-digit', minute: '2-digit' }).format(moment);
+  return `${sameYear ? formatDayMonth(day.slice(5)) : formatLongDate(day)}, ${time}`;
+}

@@ -1,0 +1,37 @@
+# News sources and how their categories map to our topics (spec, section 9.2).
+# Articles in categories that are not listed here are skipped.
+news:
+  # rss = real news; demo = saved headlines, labelled as such in the interface.
+  mode: ${NEWS_MODE:rss}
+  # A source is asked again when its saved news is older than this...
+  refresh-after: 15m
+  # ...or, after a failure, not sooner than this.
+  retry-after: 30s
+  # Time for the whole answer of one source.
+  timeout: 8s
+  sources:
+    - code: lenta
+      name: Lenta.ru
+      url: ${NEWS_LENTA_URL:https://lenta.ru/rss}
+      topics:
+        TECH: [Интернет и СМИ]
+        SCIENCE: [Наука и техника]
+        BUSINESS: [Экономика, Недвижимость]
+        SPORT: [Спорт]
+        CULTURE: [Культура]
+        TRAVEL: [Путешествия]
+        WORLD: [Мир, Бывший СССР]
+        SOCIETY: [Россия, Моя страна, Среда обитания, Из жизни, Силовые структуры]
+        LIFESTYLE: [Ценности, Забота о себе]
+        AUTO: [Авто]
+    - code: kommersant
+      name: Коммерсантъ
+      url: ${NEWS_KOMMERSANT_URL:https://www.kommersant.ru/rss/news.xml}
+      topics:
+        TECH: [Медиа и Телеком]
+        BUSINESS: [Экономики, Индустрии]
+        SPORT: [Спорт]
+        CULTURE: [Культура]
+        WORLD: [Мир]
+        SOCIETY: [Жизнь, Власть, Происшествия]
+        LIFESTYLE: [Потребление]

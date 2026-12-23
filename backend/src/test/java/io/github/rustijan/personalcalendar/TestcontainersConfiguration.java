@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 
+import io.github.rustijan.personalcalendar.news.FakeNewsProvider;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Bean;
@@ -36,5 +37,12 @@ public class TestcontainersConfiguration {
     @Primary
     Clock testClock() {
         return Clock.fixed(NOW, ZoneOffset.UTC);
+    }
+
+    /** No test may call real news sites. */
+    @Bean
+    @Primary
+    FakeNewsProvider fakeNewsProvider() {
+        return new FakeNewsProvider();
     }
 }

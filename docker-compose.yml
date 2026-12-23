@@ -31,6 +31,10 @@ services:
       DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-personal_calendar}
       DB_USER: ${DB_USER:-personal_calendar}
       DB_PASSWORD: ${DB_PASSWORD:-personal_calendar}
+      # rss = real news, demo = saved headlines with a banner
+      NEWS_MODE: ${NEWS_MODE:-rss}
+      NEWS_LENTA_URL: ${NEWS_LENTA_URL:-https://lenta.ru/rss}
+      NEWS_KOMMERSANT_URL: ${NEWS_KOMMERSANT_URL:-https://www.kommersant.ru/rss/news.xml}
     depends_on:
       db:
         condition: service_healthy

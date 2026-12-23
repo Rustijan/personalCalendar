@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Invented items for tests; the structure follows the real feeds. -->
+<rss version="2.0">
+  <channel>
+    <title>Тест</title><link>https://example.org</link><description>Тест</description>
+    <item>
+      <guid>https://example.org/1</guid>
+      <title>Команда &amp;laquo;Север&amp;raquo; выиграла</title>
+      <link>https://example.org/1</link>
+      <description><![CDATA[<p>Счёт&nbsp;<b>3:1</b></p>
+        <script>alert(1)</script>]]></description>
+      <pubDate>Mon, 15 Jun 2026 11:00:00 +0300</pubDate>
+      <category>Спорт</category>
+    </item>
+    <item>
+      <guid>https://example.org/1</guid>
+      <title>Повтор той же новости</title>
+      <link>https://example.org/1</link>
+      <pubDate>Mon, 15 Jun 2026 11:00:00 +0300</pubDate>
+      <category>Спорт</category>
+    </item>
+    <item>
+      <title>Опасная ссылка</title>
+      <link>javascript:alert(1)</link>
+      <pubDate>Mon, 15 Jun 2026 11:00:00 +0300</pubDate>
+      <category>Спорт</category>
+    </item>
+    <item>
+      <title>Без даты</title>
+      <link>https://example.org/3</link>
+      <category>Спорт</category>
+    </item>
+    <item>
+      <title>Неизвестная рубрика</title>
+      <link>https://example.org/4</link>
+      <pubDate>Mon, 15 Jun 2026 11:00:00 +0300</pubDate>
+      <category>Гороскопы</category>
+    </item>
+    <item>
+      <title>Без guid</title>
+      <link>https://example.org/5</link>
+      <pubDate>Mon, 15 Jun 2026 10:00:00 +0300</pubDate>
+      <category>Наука и техника</category>
+    </item>
+  </channel>
+</rss>

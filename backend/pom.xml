@@ -56,6 +56,12 @@
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <!-- Reads RSS feeds -->
+        <dependency>
+            <groupId>com.rometools</groupId>
+            <artifactId>rome</artifactId>
+            <version>2.2.0</version>
+        </dependency>
         <!-- /actuator/health, used by Docker to know the backend is ready -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

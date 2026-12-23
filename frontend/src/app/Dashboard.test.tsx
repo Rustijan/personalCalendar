@@ -20,6 +20,7 @@ function habitBackend() {
     const noContent = () => new Response(null, { status: 204 });
 
     if (url.pathname === '/api/auth/csrf') return jsonResponse({ token: 'test-token' });
+    if (url.pathname === '/api/news') return jsonResponse({ demo: false, updatedAt: null, articles: [], sources: [] });
     if (url.pathname === '/api/topics') return jsonResponse(topics);
     if (url.pathname === '/api/system/status') return jsonResponse({ detail: 'нет' }, 503);
     if (url.pathname === '/api/habits/history') {

@@ -3,6 +3,8 @@
 spring:
   application:
     name: personal-calendar
+  config:
+    import: classpath:news-sources.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/personal_calendar}
     username: ${DB_USER:personal_calendar}

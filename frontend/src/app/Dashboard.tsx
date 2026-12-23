@@ -6,6 +6,7 @@ import { monthOf } from '../features/calendar/month';
 import { useSelectedDay } from '../features/calendar/selectedDay';
 import { HabitHistoryTile } from '../features/habits/HabitHistoryTile';
 import { HabitsTile } from '../features/habits/HabitsTile';
+import { NewsTile } from '../features/news/NewsTile';
 import { ProfileTile } from '../features/profile/ProfileTile';
 import type { Profile } from '../features/profile/profileApi';
 import { SystemStatusTile } from '../features/system/SystemStatusTile';
@@ -15,14 +16,13 @@ import { Tile } from '../shared/ui/Tile';
 
 /** Tiles that later phases will replace with real features. */
 const upcoming = [
-  { title: 'Установка и гороскоп', phase: 6, wide: false },
-  { title: 'Новости', phase: 4, wide: true },
-  { title: 'Таро и кубик', phase: 6, wide: false },
+  { title: 'Установка и гороскоп', phase: 6 },
+  { title: 'Таро и кубик', phase: 6 },
 ];
 
 /**
  * The personal dashboard. Grid: one column on phones, two on tablets,
- * three on wide screens. News will take two columns.
+ * three on wide screens. News takes two columns.
  */
 export function Dashboard({ email, profile }: { email: string; profile: Profile }) {
   const logout = useLogout();
@@ -68,16 +68,17 @@ export function Dashboard({ email, profile }: { email: string; profile: Profile 
         <HabitsTile day={day} today={today} />
         <ProfileTile profile={profile} />
         <HabitHistoryTile month={month} className="sm:col-span-2" />
-        {upcoming.map(({ title, phase, wide }) => (
+        {upcoming.map(({ title, phase }) => (
           <Tile
             key={title}
             title={title}
             badge={`Этап ${phase}`}
-            className={`border-dashed bg-slate-50 shadow-none ${wide ? 'sm:col-span-2' : ''}`}
+            className="self-start border-dashed bg-slate-50 shadow-none"
           >
             <p className="text-sm text-slate-500">Этот блок появится на этапе {phase}.</p>
           </Tile>
         ))}
+        <NewsTile timeZone={profile.timeZone} className="sm:col-span-2" />
         <SystemStatusTile />
       </main>
     </div>

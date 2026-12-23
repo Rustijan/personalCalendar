@@ -109,7 +109,7 @@ The roadmap you brought is sound. Reading the PDFs suggests these changes:
 | Spring Security | managed by Boot | Accounts, sessions, password hashing, CSRF protection | Added by the project |
 | Flyway | managed by Boot | Versioned SQL schema | Added by the project |
 | PostgreSQL | 18 | Storage | Through Docker |
-| ROME | 2.1.x | RSS parsing | Added by the project |
+| ROME | 2.2.x | RSS parsing | Added by the project |
 | Node.js | 24 | Frontend tooling | Installed |
 | React + TypeScript + Vite | current stable | Frontend | Added by the project |
 | TanStack Query | 5.x | Server data, loading and error states | Added by the project |
@@ -187,6 +187,7 @@ personalCalendar/
 │   ├── PHASE_1.md                   what phase 1 built, and why
 │   ├── PHASE_2.md                   accounts and profile
 │   ├── PHASE_3.md                   calendar and habits
+│   ├── PHASE_4.md                   news
 │   ├── assignment/                  the two assignment PDFs
 │   ├── screenshots/
 │   └── ai-history/                  exported AI conversations, in order
@@ -211,7 +212,7 @@ Empty folders contain a `.gitkeep` file so Git keeps them. Delete it once the fo
 | `habit_completion` | habit_id FK, date, completed_at | PK (habit_id, date) |
 | `tarot_draw` | id PK, profile_id FK, date, card_code, redraw_count, drawn_at | Unique (profile_id, date) |
 | `dice_roll` | id PK, profile_id FK, date, result, reroll_count, rolled_at | Unique (profile_id, date); result 1–6 |
-| `news_article` | id PK, external_id, source, topic_code FK, title, description, url, published_at, fetched_at, tags | Unique (source, external_id) |
+| `news_article` | id PK, external_id, source, topic_code FK, category, title, description, url, published_at, fetched_at | Unique (source, external_id) |
 | `news_feedback` | profile_id FK, article_id FK, value, updated_at | PK (profile_id, article_id); value `LIKE` or `DISLIKE` |
 | `topic_weight` | profile_id FK, topic_code FK, weight, updated_at | PK (profile_id, topic_code) |
 | `news_source_status` | source PK, last_success_at, last_error_at, last_error | Used for F15 |
@@ -221,7 +222,7 @@ Empty folders contain a `.gitkeep` file so Git keeps them. Delete it once the fo
 - **Unique constraints** protect against double clicks, not only the Java code.
 - **Ownership:** personal tables link to `profile`; `habit_completion` links through `habit`. Topics, news articles and source statuses are shared by all users.
 - **Account and profile are separate tables:** login data stays apart from personal data, and the password hash is never returned by the API.
-- **Cleanup:** articles older than 30 days are deleted unless they have feedback.
+- **Cleanup:** articles not seen in a feed for 30 days are deleted (from phase 5: unless they have feedback).
 
 ## 8. Business rules
 
@@ -281,7 +282,7 @@ Empty folders contain a `.gitkeep` file so Git keeps them. Delete it once the fo
 | GNews | Yes | Free: 100 requests/day, 12-hour delay, non-commercial | Possible later addition |
 | NewsAPI | Yes | Free: 100 requests/day, 24-hour delay, development only | Not used |
 
-**The Lenta.ru and Kommersant terms for using their feeds have not been read yet. Do this before publishing a live version.**
+**Terms read on 2026-12-24: neither publisher mentions reusing its RSS feed, so this is not a permission. Ask them before publishing a live version. Details and our limits: `docs/PHASE_4.md`, section 3.**
 
 ### 9.2 Topics
 

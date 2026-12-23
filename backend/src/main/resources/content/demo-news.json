@@ -1,0 +1,221 @@
+[
+  {
+    "code": "demo-lenta",
+    "name": "Lenta.ru",
+    "articles": [
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/obladatel-kubka-stenli-vspomnil-o-zhizni-v-chelyabinske-na-tri-tysyachi-rubley-v-mesyats/",
+        "topicCode": "SPORT",
+        "category": "Спорт",
+        "title": "Обладатель Кубка Стэнли вспомнил о жизни в Челябинске на три тысячи рублей в месяц",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/obladatel-kubka-stenli-vspomnil-o-zhizni-v-chelyabinske-na-tri-tysyachi-rubley-v-mesyats/",
+        "publishedAt": "2026-12-23T20:50:02Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/ronaldu-zavoeval-36-y-trofey-v-kariere/",
+        "topicCode": "SPORT",
+        "category": "Спорт",
+        "title": "Роналду завоевал 36-й трофей в карьере",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/ronaldu-zavoeval-36-y-trofey-v-kariere/",
+        "publishedAt": "2026-12-23T18:49:36Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/kanadskiy-hokkeist-rasskazal-o-zhelaemyh-blyudah-s-novogodnego-stola-rossii/",
+        "topicCode": "SPORT",
+        "category": "Спорт",
+        "title": "Канадский хоккеист рассказал о желаемых блюдах с новогоднего стола России",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/kanadskiy-hokkeist-rasskazal-o-zhelaemyh-blyudah-s-novogodnego-stola-rossii/",
+        "publishedAt": "2026-12-23T17:46:18Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/redchayshuyu-rybu-s-otpechatkom-apostola-petra-vylovili-v-chernom-more/",
+        "topicCode": "SOCIETY",
+        "category": "Моя страна",
+        "title": "Редчайшую рыбу с «отпечатком апостола Петра» выловили в Черном море",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/redchayshuyu-rybu-s-otpechatkom-apostola-petra-vylovili-v-chernom-more/",
+        "publishedAt": "2026-12-23T16:42:00Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/baykal-okazalsya-lyubimym-turisticheskim-napravleniem-u-rossiyan-starshego-pokoleniya/",
+        "topicCode": "SOCIETY",
+        "category": "Моя страна",
+        "title": "Байкал оказался любимым туристическим направлением у россиян старшего поколения",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/baykal-okazalsya-lyubimym-turisticheskim-napravleniem-u-rossiyan-starshego-pokoleniya/",
+        "publishedAt": "2026-12-23T16:25:53Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/nazvan-samyy-populyarnyy-zheleznodorozhnyy-marshrut-na-kavkaze/",
+        "topicCode": "SOCIETY",
+        "category": "Моя страна",
+        "title": "Назван самый популярный железнодорожный маршрут на Кавказе",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/nazvan-samyy-populyarnyy-zheleznodorozhnyy-marshrut-na-kavkaze/",
+        "publishedAt": "2026-12-23T15:45:43Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/avtoproizvoditeli-vozobnovili-sozdanie-skladov-zapchastey-v-rossii/",
+        "topicCode": "AUTO",
+        "category": "Авто",
+        "title": "Автопроизводители возобновили создание складов запчастей в России",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/avtoproizvoditeli-vozobnovili-sozdanie-skladov-zapchastey-v-rossii/",
+        "publishedAt": "2026-12-23T15:29:17Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/v-kitae-ob-yasnili-chastye-obnovleniya-mashin/",
+        "topicCode": "AUTO",
+        "category": "Авто",
+        "title": "В Китае объяснили частые обновления машин",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/v-kitae-ob-yasnili-chastye-obnovleniya-mashin/",
+        "publishedAt": "2026-12-23T15:22:36Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/protect/",
+        "topicCode": "SCIENCE",
+        "category": "Наука и техника",
+        "title": "iPhone оказались без защиты",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/protect/",
+        "publishedAt": "2026-12-23T13:57:00Z"
+      },
+      {
+        "externalId": "https://lenta.ru/news/2026/12/23/sova-rossiyskih-dronov-zainteresovala-inostrantsev/",
+        "topicCode": "SCIENCE",
+        "category": "Наука и техника",
+        "title": "СОВА российских дронов заинтересовала иностранцев",
+        "description": "",
+        "url": "https://lenta.ru/news/2026/12/23/sova-rossiyskih-dronov-zainteresovala-inostrantsev/",
+        "publishedAt": "2026-12-23T13:42:00Z"
+      }
+    ]
+  },
+  {
+    "code": "demo-kommersant",
+    "name": "Коммерсантъ",
+    "articles": [
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207504",
+        "topicCode": "WORLD",
+        "category": "Мир",
+        "title": "Генассамблея ООН назначила Кэтрин Поллард исполняющей обязанности генсека",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207504",
+        "publishedAt": "2026-12-23T20:42:06Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207490",
+        "topicCode": "WORLD",
+        "category": "Мир",
+        "title": "Бывшему главе Центробанка Сербии Шошкичу поручили сформировать правительство",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207490",
+        "publishedAt": "2026-12-23T19:37:35Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207407",
+        "topicCode": "CULTURE",
+        "category": "Культура",
+        "title": "Минкультуры утвердило 13 тем фильмов для приоритетной финансовой господдержки",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207407",
+        "publishedAt": "2026-12-23T16:22:07Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207373",
+        "topicCode": "TECH",
+        "category": "Медиа и Телеком",
+        "title": "Telegram скрыл у россиян историю отправки платных «звездочек»",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207373",
+        "publishedAt": "2026-12-23T16:09:40Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207281",
+        "topicCode": "SOCIETY",
+        "category": "Жизнь",
+        "title": "В Крыму побит многолетний температурный рекорд",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207281",
+        "publishedAt": "2026-12-23T14:30:44Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207199",
+        "topicCode": "BUSINESS",
+        "category": "Экономики",
+        "title": "ЦБ России сообщил о стабилизации ситуации с повышенным спросом на наличные",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207199",
+        "publishedAt": "2026-12-23T13:17:28Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207153",
+        "topicCode": "TECH",
+        "category": "Медиа и Телеком",
+        "title": "ФАС потребовала от «Билайна» объяснить рост тарифов",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207153",
+        "publishedAt": "2026-12-23T12:48:24Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207017",
+        "topicCode": "TECH",
+        "category": "Медиа и Телеком",
+        "title": "FT: McKinsey ограничила неэффективные расходы на ИИ",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207017",
+        "publishedAt": "2026-12-23T11:58:06Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9207015",
+        "topicCode": "SPORT",
+        "category": "Спорт",
+        "title": "Олимпийская чемпионка Алина Загитова объявила о завершении карьеры",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9207015",
+        "publishedAt": "2026-12-23T11:15:21Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9206966",
+        "topicCode": "SPORT",
+        "category": "Спорт",
+        "title": "«Бавария» не станет предлагать новый контракт 40-летнему Нойеру",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9206966",
+        "publishedAt": "2026-12-23T10:37:41Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9206782",
+        "topicCode": "BUSINESS",
+        "category": "Экономики",
+        "title": "Собянин: объем инвестиций в экономику Москвы превысит 9,5 трлн рублей за год",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9206782",
+        "publishedAt": "2026-12-23T08:35:26Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9206512",
+        "topicCode": "CULTURE",
+        "category": "Культура",
+        "title": "В США и Канаде сборы кинотеатров приблизились к максимуму с доковидного периода",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9206512",
+        "publishedAt": "2026-12-23T05:10:09Z"
+      },
+      {
+        "externalId": "https://www.kommersant.ru/doc/9206316",
+        "topicCode": "CULTURE",
+        "category": "Культура",
+        "title": "Вышел первый трейлер фильма по The Legend of Zelda",
+        "description": "",
+        "url": "https://www.kommersant.ru/doc/9206316",
+        "publishedAt": "2026-12-22T18:07:45Z"
+      }
+    ]
+  }
+]

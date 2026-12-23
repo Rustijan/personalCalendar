@@ -11,7 +11,9 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const noHabits = {
+const noNews = { demo: false, updatedAt: null, articles: [], sources: [] };
+const emptyTiles = {
+  'GET /api/news': jsonResponse(noNews),
   'GET /api/habits?date=2026-06-15': jsonResponse([]),
   'GET /api/habits/history?from=2026-06-01&to=2026-06-30': jsonResponse({ days: [], habits: [] }),
 };
@@ -34,7 +36,7 @@ describe('App chooses the screen from the server', () => {
       'GET /api/profile': jsonResponse(annaProfile),
       'GET /api/topics': jsonResponse(topics),
       'GET /api/system/status': statusOk,
-      ...noHabits,
+      ...emptyTiles,
     });
     renderWithClient(<App />);
 
@@ -51,7 +53,7 @@ describe('App chooses the screen from the server', () => {
       'GET /api/profile': jsonResponse(annaProfile),
       'GET /api/topics': jsonResponse(topics),
       'GET /api/system/status': statusOk,
-      ...noHabits,
+      ...emptyTiles,
       'POST /api/auth/logout': new Response(null, { status: 204 }),
     });
     renderWithClient(<App />);
@@ -78,7 +80,7 @@ describe('App chooses the screen from the server', () => {
       'GET /api/profile': jsonResponse(annaProfile),
       'GET /api/topics': jsonResponse(topics),
       'GET /api/system/status': statusOk,
-      ...noHabits,
+      ...emptyTiles,
     });
     renderWithClient(<App />);
 
