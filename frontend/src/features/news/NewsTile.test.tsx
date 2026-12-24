@@ -13,6 +13,9 @@ const article = (id: number) => ({
   sourceName: 'Lenta.ru',
   topic: { code: 'SPORT', name: 'Спорт' },
   publishedAt: '2026-06-15T06:30:00Z',
+  feedback: null,
+  score: 20,
+  signals: { interest: 0, topicWeight: 0, freshness: 20, feedback: 0, ageRule: 0 },
 });
 const ok = (name: string) => ({ name, lastSuccessAt: '2026-06-15T09:00:00Z', lastErrorAt: null, error: null });
 const failed = (name: string, lastSuccessAt: string | null = null) => ({

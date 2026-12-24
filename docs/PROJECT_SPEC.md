@@ -188,6 +188,7 @@ personalCalendar/
 │   ├── PHASE_2.md                   accounts and profile
 │   ├── PHASE_3.md                   calendar and habits
 │   ├── PHASE_4.md                   news
+│   ├── PHASE_5.md                   personalization
 │   ├── assignment/                  the two assignment PDFs
 │   ├── screenshots/
 │   └── ai-history/                  exported AI conversations, in order
@@ -222,7 +223,7 @@ Empty folders contain a `.gitkeep` file so Git keeps them. Delete it once the fo
 - **Unique constraints** protect against double clicks, not only the Java code.
 - **Ownership:** personal tables link to `profile`; `habit_completion` links through `habit`. Topics, news articles and source statuses are shared by all users.
 - **Account and profile are separate tables:** login data stays apart from personal data, and the password hash is never returned by the API.
-- **Cleanup:** articles not seen in a feed for 30 days are deleted (from phase 5: unless they have feedback).
+- **Cleanup:** articles not seen in a feed for 30 days are deleted, unless they have feedback.
 
 ## 8. Business rules
 
@@ -338,6 +339,8 @@ score = interest + learned topic weight + freshness + article feedback + age rul
 | Freshness | 0…+20 | `round(20 × (1 − age in days / 3))`, never below 0 |
 | Article feedback | 0 | −50 for the disliked article itself |
 | Age rule | 0 | −30 for articles in the source categories «Силовые структуры» and «Происшествия» if the user is under 18 |
+
+**What is ranked:** the newest 20 articles of every topic. Ranking only the newest articles overall would leave out small topics such as Авто.
 
 **Why these numbers**
 - A declared interest is stronger than any single reaction.

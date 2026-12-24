@@ -7,6 +7,7 @@ import { useSelectedDay } from '../features/calendar/selectedDay';
 import { HabitHistoryTile } from '../features/habits/HabitHistoryTile';
 import { HabitsTile } from '../features/habits/HabitsTile';
 import { NewsTile } from '../features/news/NewsTile';
+import { PersonalizationTile } from '../features/personalization/PersonalizationTile';
 import { ProfileTile } from '../features/profile/ProfileTile';
 import type { Profile } from '../features/profile/profileApi';
 import { SystemStatusTile } from '../features/system/SystemStatusTile';
@@ -14,11 +15,14 @@ import { todayInZone } from '../shared/lib/dates';
 import { Button } from '../shared/ui/form';
 import { Tile } from '../shared/ui/Tile';
 
-/** Tiles that later phases will replace with real features. */
-const upcoming = [
-  { title: 'Установка и гороскоп', phase: 6 },
-  { title: 'Таро и кубик', phase: 6 },
-];
+/** A tile that phase 6 will replace with a real feature. */
+function UpcomingTile({ title }: { title: string }) {
+  return (
+    <Tile title={title} badge="Этап 6" className="self-start border-dashed bg-slate-50 shadow-none">
+      <p className="text-sm text-slate-500">Этот блок появится на этапе 6.</p>
+    </Tile>
+  );
+}
 
 /**
  * The personal dashboard. Grid: one column on phones, two on tablets,
@@ -68,18 +72,14 @@ export function Dashboard({ email, profile }: { email: string; profile: Profile 
         <HabitsTile day={day} today={today} />
         <ProfileTile profile={profile} />
         <HabitHistoryTile month={month} className="sm:col-span-2" />
-        {upcoming.map(({ title, phase }) => (
-          <Tile
-            key={title}
-            title={title}
-            badge={`Этап ${phase}`}
-            className="self-start border-dashed bg-slate-50 shadow-none"
-          >
-            <p className="text-sm text-slate-500">Этот блок появится на этапе {phase}.</p>
-          </Tile>
-        ))}
-        <NewsTile timeZone={profile.timeZone} className="sm:col-span-2" />
-        <SystemStatusTile />
+        <UpcomingTile title="Установка и гороскоп" />
+        {/* One narrow column, so the panel stays next to the long news list. */}
+        <div className="space-y-4 sm:col-span-2 lg:col-span-1">
+          <UpcomingTile title="Таро и кубик" />
+          <PersonalizationTile />
+          <SystemStatusTile />
+        </div>
+        <NewsTile timeZone={profile.timeZone} className="self-start sm:col-span-2" />
       </main>
     </div>
   );

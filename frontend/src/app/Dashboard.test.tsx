@@ -21,6 +21,9 @@ function habitBackend() {
 
     if (url.pathname === '/api/auth/csrf') return jsonResponse({ token: 'test-token' });
     if (url.pathname === '/api/news') return jsonResponse({ demo: false, updatedAt: null, articles: [], sources: [] });
+    if (url.pathname === '/api/personalization') {
+      return jsonResponse({ interests: [], topics: [], likes: 0, dislikes: 0 });
+    }
     if (url.pathname === '/api/topics') return jsonResponse(topics);
     if (url.pathname === '/api/system/status') return jsonResponse({ detail: 'нет' }, 503);
     if (url.pathname === '/api/habits/history') {

@@ -38,10 +38,11 @@ class NewsIntegrationTest extends ApiTestSupport {
 
     @BeforeEach
     void startWithoutNews() {
+        jdbc.update("DELETE FROM news_feedback");
         jdbc.update("DELETE FROM news_article");
         jdbc.update("DELETE FROM news_source_status");
         provider.reset();
-        session = newLoggedInUser();
+        session = newUserWithProfile("1990-07-23");
     }
 
     private static FetchedArticle article(String id, String title, Instant publishedAt) {

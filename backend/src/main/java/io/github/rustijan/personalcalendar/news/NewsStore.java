@@ -50,7 +50,11 @@ public class NewsStore {
         });
         // By loading date, not publication date: saved demo headlines grow old
         // but are loaded again, while live articles soon leave their feed.
-        jdbc.update("DELETE FROM news_article WHERE fetched_at < ?", Timestamp.from(now.minus(KEEP)));
+        // Marked articles stay: the user's topic weights are calculated from them.
+        jdbc.update("""
+                DELETE FROM news_article a WHERE a.fetched_at < ?
+                AND NOT EXISTS (SELECT 1 FROM news_feedback f WHERE f.article_id = a.id)
+                """, Timestamp.from(now.minus(KEEP)));
         NewsSourceStatus status = statusOf(source);
         status.succeeded(now);
         statuses.save(status);

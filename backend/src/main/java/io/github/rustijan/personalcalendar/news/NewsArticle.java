@@ -29,7 +29,7 @@ public class NewsArticle {
     @JoinColumn(name = "topic_code")
     private Topic topic;
 
-    /** The source's own category; phase 5 uses it for the age rule. */
+    /** The source's own category; the age rule uses it. */
     @Column(nullable = false)
     private String category;
 

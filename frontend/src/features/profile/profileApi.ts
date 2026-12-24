@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { newsOrderChanged } from '../personalization/personalizationApi';
 import { ApiError, getJson, sendJson } from '../../shared/api/http';
 
 /** Same fields as ProfileResponse.java. */
@@ -54,8 +55,11 @@ export function useSaveProfile() {
   return useMutation({
     mutationFn: (input: ProfileInput) => sendJson<Profile>('PUT', '/api/profile', input),
     // The answer is the saved profile: put it straight into the cache.
-    // Later phases also mark the news list as outdated here (interests changed).
-    onSuccess: (profile) => queryClient.setQueryData(PROFILE_KEY, profile),
+    onSuccess: (profile) => {
+      queryClient.setQueryData(PROFILE_KEY, profile);
+      // Interests and age are part of the news order.
+      newsOrderChanged(queryClient);
+    },
   });
 }
 

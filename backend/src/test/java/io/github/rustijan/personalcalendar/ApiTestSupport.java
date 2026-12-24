@@ -2,7 +2,9 @@ package io.github.rustijan.personalcalendar;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Arrays;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import jakarta.servlet.http.Cookie;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -79,5 +81,22 @@ public abstract class ApiTestSupport {
         MvcTestResult login = login(email, PASSWORD);
         assertThat(login).hasStatusOk();
         return (MockHttpSession) login.getMvcResult().getRequest().getSession(false);
+    }
+
+    /** @param interests topic codes, e.g. "SPORT", "TECH" */
+    protected MockHttpSession newUserWithProfile(String birthDate, String... interests) {
+        MockHttpSession session = newLoggedInUser();
+        saveProfile(session, birthDate, interests);
+        return session;
+    }
+
+    protected void saveProfile(MockHttpSession session, String birthDate, String... interests) {
+        String codes = Arrays.stream(interests).map(code -> "\"" + code + "\"").collect(Collectors.joining(","));
+        assertThat(withCsrf(mvc.put().uri("/api/profile")).session(session)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"name": "Анна", "birthDate": "%s", "timeZone": "Europe/Moscow", "interests": [%s]}
+                        """.formatted(birthDate, codes)))
+                .hasStatusOk();
     }
 }
